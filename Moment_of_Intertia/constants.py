@@ -1,0 +1,12 @@
+C_r = 4.64  # [m], Root chord lenght
+C_t = 0.928  # [m], Tip chord lenght
+Spar_LE_pos = 0.15  # Chord-wise position fraction of LE spar
+Spar_TE_pos = 0.65  # Chord-wise position fraction of TE spar
+Spar_LE_height = 0.0962 #Percentage of chord
+Spar_TE_height = 0.0876 #Percentage of chord
+Sweep = 0.55  # [rad], Sweep angle at quarter chord
+Half_span = 14.63  # [m], Half span
+Spar_LE_up = 0.0504
+Spar_LE_low = -0.0458
+Spar_TE_up = 0.05
+Spar_TE_low = -0.0376

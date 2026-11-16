@@ -1,9 +1,7 @@
 ### WING DATA ###
-WING_STRUCTURAL_MASS_KG =
-FUEL_MASS_KG =
 
 wing_geometry = {
-    "b": 29.244              # Total wingspan [m] (half-span L = b / 2)
+    "b": 29.244,              # Total wingspan [m] (half-span L = b / 2)
     "S": 81.45,             # Wing reference surface area [m^2]
     "c_root": 4.642,          # Root chord [m]
     "c_tip": 0.928,           # Tip chord [m]
@@ -15,3 +13,8 @@ wing_geometry = {
     # Shear center / centroid location as fraction of chord [-] (Update from WP4.2!)
     "x_sc_c": 0.40,
 }
+
+CL_desired = 0.494
+
+# q in the simulation 
+q_sim = 0.5 * 1.225 * 10**2
