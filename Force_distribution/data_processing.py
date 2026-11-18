@@ -34,7 +34,7 @@ def build_aerodynamic_database(filepath, first_line, last_line):
 
     chord_funct = sp.interpolate.interp1d(y_span, chord, kind='cubic', fill_value="extrapolate")
     cl_funct = sp.interpolate.interp1d(y_span, cl, kind='cubic', fill_value="extrapolate")
-    cd_funct = sp.interpolate.interp1d(y_span, cd, kind='cubic', fill_value="extrapolate")
+    cd_funct = sp.interpolate.interp1d(y_span, cd, kind='cubic', fill_value="extrapolate") 
     cm_funct = sp.interpolate.interp1d(y_span, cm, kind='cubic', fill_value="extrapolate")
     ai_funct = sp.interpolate.interp1d(y_span, ai, kind='cubic', fill_value="extrapolate")
 
@@ -68,7 +68,7 @@ def get_dimensional_loads(cl_dist, cd_dist, cm_dist, chord_dist, q):
 
     return L_prime, D_prime, M_prime
 
-
+ 
 
 # build_aerodynamic_database for file 0 degrees
 filepath0 = 'Force_distribution/MainWing_a=0.00_v=10.00ms.txt'
@@ -95,5 +95,6 @@ cd_desired_dist, alpha_desired_cd = calculate_scaled_distributions(y_eval, cd_fu
 cm_desired_dist, alpha_desired_cm = calculate_scaled_distributions(y_eval, cm_func_0, cm_func_10, CL_total_0, CL_total_10, CL_desired)
 
 # Get dimensional loads using the evaluated chord_dist array
-L_prime, D_prime, M_prime = get_dimensional_loads(cl_desired_dist, cd_desired_dist, cm_desired_dist, chord_dist, const.q_sim)
+L_prime, D_prime, M_prime = get_dimensional_loads(cl_desired_dist, cd_desired_dist, cm_desired_dist, chord_dist, const.q_real_flight)
 
+print(alpha_desired)

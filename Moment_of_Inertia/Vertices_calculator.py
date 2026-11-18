@@ -25,7 +25,7 @@ def load_airfoil(dat_filepath="Airfoil_coordinates.dat"):
 
     coords = []
     start_idx = 2 if is_lednicer else 1
-    for line in lines[start_idx:]:
+    for line in lines[startfq_idx:]:
         parts = line.split()
         if len(parts) == 2:
             coords.append([float(parts[0]), float(parts[1])])

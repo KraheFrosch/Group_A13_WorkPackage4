@@ -1,5 +1,6 @@
 C_r = 4.64  # [m], Root chord lenght
 C_t = 0.928  # [m], Tip chord lenght
+taper = C_t/C_r # [-], Taper ratio
 Spar_LE_pos = 0.15  # Chord-wise position fraction of LE spar
 Spar_TE_pos = 0.65  # Chord-wise position fraction of TE spar
 Spar_LE_height = 0.0962 #Percentage of chord
