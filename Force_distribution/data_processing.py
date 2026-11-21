@@ -85,7 +85,7 @@ chord_func, cl_func_10, cd_func_10, cm_func_10, ai_func_10, CL_total_10 = build_
 CL_desired = const.CL_desired
 
 # creating measurement points along the wing 
-num_points = 100 
+num_points = 200 
 y_eval = np.linspace(0, const.wing_geometry["b"] / 2, num_points)
 chord_dist = chord_func(y_eval)
 
@@ -97,4 +97,4 @@ cm_desired_dist, alpha_desired_cm = calculate_scaled_distributions(y_eval, cm_fu
 # Get dimensional loads using the evaluated chord_dist array
 L_prime, D_prime, M_prime = get_dimensional_loads(cl_desired_dist, cd_desired_dist, cm_desired_dist, chord_dist, const.q_real_flight)
 
-print(alpha_desired)
+# print(alpha_desired)

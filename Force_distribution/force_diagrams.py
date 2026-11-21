@@ -24,22 +24,22 @@ def shear_force_distribution(w_func, y, b):
     w_func should return the net load (Aerodynamic N' - Inertial weights).
     """
     # S(x) = int_x^L w(x) dx
-    integral_lift, error = sp.integrate.quad(w_func, y, b)
-    # Note: If you have point loads (like an engine), add them here using a step function.
+    integral_lift, err1 = sp.integrate.quad(w_func, y, b)
 
     w_fuel = lambda x: - const.dist_function_weight(x)
-    integral_fuel, err = sp.integrate.quad(w_fuel, y, b)
+    integral_fuel, err2 = sp.integrate.quad(w_fuel, y, b)
     
     integral_val = integral_lift + integral_fuel
 
-    if y >= const.y_engine:
+    # point load from engine
+    if y < const.y_engine:
         integral_val -= const.f_down_engine
 
     return integral_val
 
 
 def bending_moment_distribution(S_func, y, b):
-    integral_val, error = sp.integrate.quad(S_func, y, b, points=[const.y_engine] if y < const.y_engine else None)
+    integral_val, err1 = sp.integrate.quad(S_func, y, b, points=[const.y_engine] if y < const.y_engine else None)
     
     # M(x) = -int_x^L S(x) dx
     Moment = -integral_val
@@ -57,11 +57,12 @@ def torque_distribution(q_func, d_func, t_func, y, b):
     integrand = lambda x: q_func(x) * d_func(x) + t_func(x)
     integral_val, error = sp.integrate.quad(integrand, y, b)
     # Note: If you have point torques (like from engine thrust), add them here.
+
+    if y < const.y_engine:
+        integral_val += const.f_down_engine * const.x_engine_c
+
     return integral_val
 
-  
-# def engine_load_distribution():
-    
 
 if __name__ == "__main__":
 
