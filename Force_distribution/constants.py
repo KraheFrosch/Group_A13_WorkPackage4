@@ -26,25 +26,28 @@ flight_data = {
 CL_desired = 0.494 
 g = 9.80665 
 # Wing mass (kg)
-m_wing_total = 7335.7
+m_wing_total = 4478.362
 m_wing_half = m_wing_total / 2
 
 # Fuel mass (kg)
-m_fuel_total = 26172.6
-m_fuel_half = m_fuel_total/2
+m_fuel_total = 10126.58
+m_fuel_half = m_fuel_total/2    
+
 
 # Fuel distribution (m)
 
 #VARIABLES! 
-y_fuel_tank_start = 2.0275
-y_fuel_tank_end = 0.75 * wing_geometry["b"]
 
 # Engine specifications
-f_down_engine = 34694.16 # Newtons
+f_down_engine = 34694.16091 # Newtons 
 y_engine = 5.177           # Lateral distance from centerline (m)
-x_engine_c = 0.2 * wing_geometry["MAC"]  # Longitudinal position in local wing frame (m) 
+x_engine_c = 0.25 * wing_geometry["MAC"]  # Longitudinal position in local wing frame (m) 
 thrust_per_engine = 120.44 # Thrust per engine (kN)
 
 # q in the simulation 
 q_sim = 0.5 * 1.225 * 10**2 
 q_real_flight = 0.5 * flight_data["density_cr"] * flight_data["V_cr"]**2   
+
+
+n_max = 2.5
+n_min = -1

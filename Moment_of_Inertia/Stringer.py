@@ -1,11 +1,12 @@
 
 import math as m
 import constants2 as const
+import variables
 
 #Form_up_line = -0.0008*(x-0.15) + 0.0504
 #Form_low_line = 0.0164*(x-0.15) - 0.0458
-Am_str_up = 1
-Am_str_low = 5
+Am_str_up = variables.upper_stringer_count
+Am_str_low = variables.lower_stringer_count
 
 Coords_up = []
 Coords_low = []

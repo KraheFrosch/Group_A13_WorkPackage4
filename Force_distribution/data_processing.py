@@ -1,3 +1,4 @@
+
 import numpy as np
 import scipy as sp
 import constants as const
@@ -29,9 +30,9 @@ def build_aerodynamic_database(filepath, first_line, last_line):
     cl = data[:, 3]
     cd = data[:, 5]
     cm = data[:, 7]
+    
 
     # interpolating to get the functions
-
     chord_funct = sp.interpolate.interp1d(y_span, chord, kind='cubic', fill_value="extrapolate")
     cl_funct = sp.interpolate.interp1d(y_span, cl, kind='cubic', fill_value="extrapolate")
     cd_funct = sp.interpolate.interp1d(y_span, cd, kind='cubic', fill_value="extrapolate") 
@@ -40,7 +41,6 @@ def build_aerodynamic_database(filepath, first_line, last_line):
 
     # ethans input(only last one)
     return chord_funct, cl_funct, cd_funct, cm_funct, ai_funct, CL_total_xflr
-
 
 # for all constants
 def calculate_scaled_distributions(y_eval, c0_func, c10_func, CL_0_total, CL_10_total, CL_desired):
@@ -96,5 +96,3 @@ cm_desired_dist, alpha_desired_cm = calculate_scaled_distributions(y_eval, cm_fu
 
 # Get dimensional loads using the evaluated chord_dist array
 L_prime, D_prime, M_prime = get_dimensional_loads(cl_desired_dist, cd_desired_dist, cm_desired_dist, chord_dist, const.q_real_flight)
-
-# print(alpha_desired)

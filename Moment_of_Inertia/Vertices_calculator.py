@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-import constants as const
+import constants2 as const
 
 
 def load_airfoil(dat_filepath="Airfoil_coordinates.dat"):
