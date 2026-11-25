@@ -1,4 +1,5 @@
 
+from pathlib import Path
 import numpy as np
 import scipy as sp
 import constants as const
@@ -68,31 +69,85 @@ def get_dimensional_loads(cl_dist, cd_dist, cm_dist, chord_dist, q):
 
     return L_prime, D_prime, M_prime
 
- 
 
-# build_aerodynamic_database for file 0 degrees
-filepath0 = 'Force_distribution/MainWing_a=0.00_v=10.00ms.txt'
-filepath10 = 'Force_distribution/MainWing_a=10.00_v=10.00ms.txt'
+def calculate_induced_drag_distribution(cl_dist, ai_dist):
+    """
+    Calculates the inviscid induced drag coefficient distribution from local
+    lift coefficient cl(y) and induced angle of attack ai(y) [deg]:
+        cd_i(y) = -cl(y) * sin(ai(y))
+    """
+    return -cl_dist * np.sin(np.radians(ai_dist))
 
-# Spanwise-table runs from lines 22 to 59 with 38rows (one per panel along the y-axis)
+
+def compute_CL_desired(n, weight_N, q, S=None):
+    """Computes target aircraft lift coefficient CL_d = (n * W) / (q * S)."""
+    if S is None:
+        S = const.wing_geometry["S"]
+    return (n * weight_N) / (q * S)
+
+
+def compute_aerodynamic_loads(CL_desired, q, y_eval_pts=None):
+    """
+    Computes scaled aerodynamic coefficient and dimensional load distributions
+    for a target lift coefficient CL_desired and dynamic pressure q.
+    """
+    if y_eval_pts is None:
+        y_eval_pts = y_eval
+
+    chord_eval = chord_func(y_eval_pts)
+    cl_dist, alpha_deg = calculate_scaled_distributions(
+        y_eval_pts, cl_func_0, cl_func_10, CL_total_0, CL_total_10, CL_desired
+    )
+    ai_dist, _ = calculate_scaled_distributions(
+        y_eval_pts, ai_func_0, ai_func_10, CL_total_0, CL_total_10, CL_desired
+    )
+    cm_dist, _ = calculate_scaled_distributions(
+        y_eval_pts, cm_func_0, cm_func_10, CL_total_0, CL_total_10, CL_desired
+    )
+    cd_dist = calculate_induced_drag_distribution(cl_dist, ai_dist)
+
+    L_p, D_p, M_p = get_dimensional_loads(cl_dist, cd_dist, cm_dist, chord_eval, q)
+
+    return {
+        "y": y_eval_pts,
+        "chord": chord_eval,
+        "cl": cl_dist,
+        "cd": cd_dist,
+        "cm": cm_dist,
+        "ai": ai_dist,
+        "alpha_deg": alpha_deg,
+        "L_prime": L_p,
+        "D_prime": D_p,
+        "M_prime": M_p,
+    }
+
+
+_DATA_DIR = Path(__file__).resolve().parent
+filepath0 = _DATA_DIR / 'MainWing_a=0.00_v=10.00ms.txt'
+filepath10 = _DATA_DIR / 'MainWing_a=10.00_v=10.00ms.txt'
+
+# Spanwise-table runs from lines 22 to 59 with 38 rows (one per panel along the y-axis)
 first_line = 22
 last_line = 59
 # build_aerodynamic_database for file 0 degrees
 chord_func, cl_func_0, cd_func_0, cm_func_0, ai_func_0, CL_total_0 = build_aerodynamic_database(filepath0, first_line, last_line)
-# build_aerodynamic_database for file 0 degrees
+# build_aerodynamic_database for file 10 degrees
 chord_func, cl_func_10, cd_func_10, cm_func_10, ai_func_10, CL_total_10 = build_aerodynamic_database(filepath10, first_line, last_line)
-# 
+
 CL_desired = const.CL_desired
 
-# creating measurement points along the wing 
-num_points = 200 
+# creating measurement points along the wing
+num_points = 200
 y_eval = np.linspace(0, const.wing_geometry["b"] / 2, num_points)
-chord_dist = chord_func(y_eval)
 
-# Calculate scaled distributions using the correct interpolators
-cl_desired_dist, alpha_desired = calculate_scaled_distributions(y_eval, cl_func_0, cl_func_10, CL_total_0, CL_total_10, CL_desired)
-cd_desired_dist, alpha_desired_cd = calculate_scaled_distributions(y_eval, cd_func_0, cd_func_10, CL_total_0, CL_total_10, CL_desired)
-cm_desired_dist, alpha_desired_cm = calculate_scaled_distributions(y_eval, cm_func_0, cm_func_10, CL_total_0, CL_total_10, CL_desired)
-
-# Get dimensional loads using the evaluated chord_dist array
-L_prime, D_prime, M_prime = get_dimensional_loads(cl_desired_dist, cd_desired_dist, cm_desired_dist, chord_dist, const.q_real_flight)
+# Default 1g cruise distributions
+default_loads = compute_aerodynamic_loads(CL_desired, const.q_real_flight, y_eval)
+chord_dist = default_loads["chord"]
+cl_desired_dist = default_loads["cl"]
+ai_desired_dist = default_loads["ai"]
+cd_desired_dist = default_loads["cd"]
+cm_desired_dist = default_loads["cm"]
+alpha_desired = default_loads["alpha_deg"]
+L_prime = default_loads["L_prime"]
+D_prime = default_loads["D_prime"]
+M_prime = default_loads["M_prime"]

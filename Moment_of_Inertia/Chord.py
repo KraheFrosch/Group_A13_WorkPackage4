@@ -1,5 +1,3 @@
-import numpy as np
-import matplotlib.pyplot as plt
 import constants2 as const
 
 def get_local_chord(y):

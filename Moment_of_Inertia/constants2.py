@@ -13,6 +13,8 @@ Spar_TE_up = 0.05 # [-], z coordinate of top of TE spar
 Spar_TE_low = -0.0376 # [-], z coordinate of bottom of TE spar
 Spar_LE_height = abs(Spar_LE_up) + abs(Spar_LE_low)
 Spar_TE_height = abs(Spar_TE_up) + abs(Spar_TE_low)
+Skin_Up_length = m.sqrt((Spar_TE_up-Spar_LE_up)**2 + (Spar_LE_pos-Spar_TE_pos)**2)
+Skin_Low_length = m.sqrt((Spar_LE_low-Spar_TE_low)**2 + (Spar_LE_pos-Spar_TE_pos)**2)
 
 Angle_up_line = m.atan(-0.0008)
 Angle_low_line = m.atan(0.0164)
