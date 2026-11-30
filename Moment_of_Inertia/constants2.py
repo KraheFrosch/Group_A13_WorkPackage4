@@ -18,3 +18,9 @@ Skin_Low_length = m.sqrt((Spar_LE_low-Spar_TE_low)**2 + (Spar_LE_pos-Spar_TE_pos
 
 Angle_up_line = m.atan(-0.0008)
 Angle_low_line = m.atan(0.0164)
+
+
+E = 72.0e9        # [Pa] Young's modulus
+G = 27.0e9        # [Pa] shear modulus
+rho = 2780        # [kg/m^3] density
+sigma_y = 450e6   # [Pa] yield strength (for WP5)

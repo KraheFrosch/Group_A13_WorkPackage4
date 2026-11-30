@@ -25,6 +25,9 @@ J_lst = []
 
 for i, y in enumerate(cent.y_location_lst):
     chord = get_local_chord(y)
+    n_up = int(string.f_str_count_up(y))
+    n_low = int(string.f_str_count_low(y))
+    Coords_up, Coords_low = string.stringer_coords(n_up, n_low)
     x_c = cent.centroid_x_lst[i]   # [m]
     z_c = cent.centroid_z_lst[i]   # [m]
     #Spars
@@ -56,16 +59,16 @@ for i, y in enumerate(cent.y_location_lst):
     #Stringers
     I_xx_stringer_sum = 0
     I_zz_stringer_sum = 0
-    for j in range(string.f_str_count_up(y)):
-        z_dist_stringer = cent.centroid_z_lst[i] - string.Coords_up[j][1]*chord
+    for j in range(n_up):
+        z_dist_stringer = cent.centroid_z_lst[i] - Coords_up[j][1]*chord
         I_xx_stringer_sum += var.area_stringer*z_dist_stringer**2
-        x_dist_stringer = cent.centroid_x_lst[i] - string.Coords_up[j][0]*chord
+        x_dist_stringer = cent.centroid_x_lst[i] - Coords_up[j][0]*chord
         I_zz_stringer_sum += var.area_stringer*x_dist_stringer**2
     
-    for k in range(string.f_str_count_up(y)):
-        z_dist_stringer = cent.centroid_z_lst[i] - string.Coords_low[k][1]*chord
+    for k in range(n_low):
+        z_dist_stringer = cent.centroid_z_lst[i] - Coords_low[k][1]*chord
         I_xx_stringer_sum += var.area_stringer*z_dist_stringer**2
-        x_dist_stringer = cent.centroid_x_lst[i] - string.Coords_low[k][0]*chord
+        x_dist_stringer = cent.centroid_x_lst[i] - Coords_low[k][0]*chord
         I_zz_stringer_sum += var.area_stringer*x_dist_stringer**2
 
     #J
@@ -86,6 +89,6 @@ if __name__ == "__main__":
 
 
 #Interpolation
-f_I_xx=sp.interpolate.interp1d(cent.y_location_lst, I_xx_lst, kind = 'cubic', bounds_error=True)
+f_I_xx=sp.interpolate.interp1d(cent.y_location_lst, I_xx_lst, kind = 'linear', bounds_error=True)
 f_J=sp.interpolate.interp1d(cent.y_location_lst, J_lst, kind = 'cubic', bounds_error=True)
 
