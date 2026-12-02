@@ -12,7 +12,6 @@ N_mass = 2000
 
 
 def wingbox_mass(N=N_mass):
-    """Mass [kg] of ONE half-wing box, split per component."""
     y = np.linspace(0, con.Half_span, N)
     chord = np.array([Chord.get_local_chord(yi) for yi in y])
 

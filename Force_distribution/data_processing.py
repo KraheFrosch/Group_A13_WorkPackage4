@@ -71,26 +71,16 @@ def get_dimensional_loads(cl_dist, cd_dist, cm_dist, chord_dist, q):
 
 
 def calculate_induced_drag_distribution(cl_dist, ai_dist):
-    """
-    Calculates the inviscid induced drag coefficient distribution from local
-    lift coefficient cl(y) and induced angle of attack ai(y) [deg]:
-        cd_i(y) = -cl(y) * sin(ai(y))
-    """
     return -cl_dist * np.sin(np.radians(ai_dist))
 
 
 def compute_CL_desired(n, weight_N, q, S=None):
-    """Computes target aircraft lift coefficient CL_d = (n * W) / (q * S)."""
     if S is None:
         S = const.wing_geometry["S"]
     return (n * weight_N) / (q * S)
 
 
 def compute_aerodynamic_loads(CL_desired, q, y_eval_pts=None):
-    """
-    Computes scaled aerodynamic coefficient and dimensional load distributions
-    for a target lift coefficient CL_desired and dynamic pressure q.
-    """
     if y_eval_pts is None:
         y_eval_pts = y_eval
 

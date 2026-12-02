@@ -7,10 +7,7 @@ import constants as const
 
 
 def get_normal_force(L_prime, D_prime, alpha_deg):
-    """
-    Converts aerodynamic lift and drag into the structural normal force N'(y) 
-    perpendicular to the wing box, based on the angle of attack.
-    """
+
     alpha_rad = np.radians(alpha_deg)
     # N'(y) = cos(alpha)*L'(y) + sin(alpha)*D'(y)
     N_prime = np.cos(alpha_rad) * L_prime + np.sin(alpha_rad) * D_prime
@@ -18,13 +15,7 @@ def get_normal_force(L_prime, D_prime, alpha_deg):
 
 
 def shear_force_distribution(w_func, y, b, n=1, fuel_fraction=1.0):
-    """
-    Calculates the shear force S(y) at a specific spanwise location by integrating
-    from y to the wing tip (b).
-    w_func should return the distributed aerodynamic normal load N'(x) [N/m]
-    (positive upwards); wing/fuel inertial weight and engine point weight are
-    subtracted internally.
-    """
+
     # S(x) = int_x^L w(x) dx
     integral_lift, err1 = sp.integrate.quad(w_func, y, b)
 
@@ -47,10 +38,7 @@ def shear_force_distribution(w_func, y, b, n=1, fuel_fraction=1.0):
 def bending_moment_distribution(
     S_func, y, b, thrust_N=0.0, z_engine=0.0, sweep_deg=None
 ):
-    """
-    Calculates the bending moment M(y) by integrating S(x) from y to the wing tip (b),
-    including the inboard bending couple caused by rotated engine thrust.
-    """
+
     integral_val, err1 = sp.integrate.quad(
         S_func, y, b, points=[const.y_engine] if y < const.y_engine else None
     )
@@ -68,14 +56,9 @@ def bending_moment_distribution(
 
 
 def torque_distribution(
-    q_func, d_func, t_func, y, b, n=1, thrust_N=0.0, z_engine=0.0, sweep_deg=None
+    q_func, d_func, t_func, y, b, n, thrust_N, z_engine, sweep_deg
 ):
-    """
-    Calculates the torque T(y) by integrating the distributed torque from y to the wing tip.
-    q_func: Distributed normal force
-    d_func: Distance from the application point (e.g., quarter chord) to the flexural axis
-    t_func: Pure distributed aerodynamic pitching moment (M') + other distributed torques
-    """
+
     # tau(x) = int_x^L [q(x)*d(x) + t(x)] dx
     integrand = lambda x: q_func(x) * d_func(x) + t_func(x)
     integral_val, error = sp.integrate.quad(integrand, y, b)
@@ -83,18 +66,15 @@ def torque_distribution(
     if y < const.y_engine:
         integral_val -= n * const.f_down_engine * const.x_engine_c
         if thrust_N != 0.0 and z_engine != 0.0:
-            if sweep_deg is None:
-                sweep_deg = const.wing_geometry["sweep_c4_deg"]
+            # if sweep_deg is None:
+            #     sweep_deg = const.wing_geometry["sweep_c4_deg"]
             integral_val += thrust_N * np.cos(np.radians(sweep_deg)) * z_engine
 
     return integral_val
 
 
 def _make_step_interpolant(y_eval, vals, jump, safety_factor=1.0):
-    """
-    Builds a callable interpolant for a distribution containing a point step jump
-    at y < const.y_engine, stripping the jump prior to cubic interpolation.
-    """
+
     smooth_vals = [
         v - (jump if y < const.y_engine else 0.0) for v, y in zip(vals, y_eval)
     ]
@@ -124,10 +104,7 @@ def compute_force_diagrams(
     sweep_deg=31.5, 
     y_eval=dat.y_eval, 
 ):
-    """
-    Computes shear force, bending moment, and torque distributions (plus callable
-    functions for WP4.2) for a given load case (n, CL_desired, q, fuel_fraction).
-    """
+
     half_span = const.wing_geometry["b"] / 2
     y_eval = dat.y_eval if y_eval is None else np.asarray(y_eval, dtype=float)
     q = const.q_real_flight if q is None else q

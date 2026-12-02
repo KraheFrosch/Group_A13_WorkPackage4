@@ -17,7 +17,6 @@ f_str_count_low = sp.interpolate.interp1d(var.stringer_y_start, var.lower_string
 
 
 def stringer_coords(n_up, n_low):
-    """(x/c, z/c) of n_up upper and n_low lower stringers, equally spaced along each skin."""
     dx_up = (Length_up_line / (n_up + 1)) * m.cos(Angle_up_line)
     dx_low = (Length_low_line / (n_low + 1)) * m.cos(Angle_low_line)
     up, low = [], []
